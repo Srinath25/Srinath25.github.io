@@ -679,7 +679,7 @@
       const a = Math.random() * Math.PI * 2;
       mesh.position.set(Math.cos(a) * 20, Math.sin(a) * 20, (Math.random() - 0.5) * 3);
       scene.add(mesh);
-      balls.push({ key, mesh, f, r, v: new THREE.Vector3(), m: r * r * r, ring: 1.02 + Math.random() * (stacked ? 0.1 : 0.35) });
+      balls.push({ key, mesh, logo, f, r, v: new THREE.Vector3(), m: r * r * r, ring: 1.02 + Math.random() * (stacked ? 0.1 : 0.35) });
     }
 
     const center = new THREE.Vector3();
@@ -793,6 +793,11 @@
         }
       }
       for (const b of balls) b.mesh.position.addScaledVector(b.v, dt * 10);
+      // keep each logo on the line from the bubble's centre to the camera, so it always looks centred
+      for (const b of balls) {
+        b.logo.position.subVectors(camera.position, b.mesh.position).normalize().multiplyScalar(1.02);
+        b.logo.lookAt(camera.position);
+      }
       renderer.render(scene, camera);
     };
     step();
