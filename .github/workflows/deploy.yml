@@ -1,0 +1,55 @@
+name: Deploy portfolio to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "30 1 * * *"   # daily 07:00 IST — refresh the latest YouTube videos
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Refresh latest videos
+        run: python3 scripts/fetch_videos.py assets/videos.json
+
+      - name: Check every local asset referenced by the page exists
+        run: |
+          missing=0
+          for f in $(grep -ohE '"(assets|css|js)/[^"]+"' index.html js/main.js | tr -d '"' | sort -u); do
+            case "$f" in *'$'*|*'{'*) continue;; esac
+            [ -e "$f" ] || { echo "::error::missing $f"; missing=1; }
+          done
+          exit $missing
+
+      - name: Assemble site
+        run: |
+          mkdir _site
+          cp -r index.html css js assets _site/
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

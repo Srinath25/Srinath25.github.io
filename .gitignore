@@ -1,0 +1,5 @@
+.claude/
+_site/
+*.log
+Thumbs.db
+.DS_Store

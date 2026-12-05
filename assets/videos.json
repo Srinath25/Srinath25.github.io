@@ -1,0 +1,74 @@
+[
+ {
+  "id": "cBObwVO0lQ4",
+  "title": "Stop Storing AWS Keys in GitHub: Use OIDC",
+  "short": true,
+  "published": "2026-12-05"
+ },
+ {
+  "id": "2I5JLof_IaA",
+  "title": "CI/CD Pipeline Explained Visually: GitHub Actions to AWS (Build, Test, Deploy)",
+  "short": false,
+  "published": "2026-12-05"
+ },
+ {
+  "id": "5xc_02Bn9RI",
+  "title": "GitHub Actions Explained in 20 Seconds",
+  "short": true,
+  "published": "2026-12-04"
+ },
+ {
+  "id": "dDukyMGdH-A",
+  "title": "Pod Stuck in Pending? 3 Causes in 20 Seconds",
+  "short": true,
+  "published": "2026-12-03"
+ },
+ {
+  "id": "YmeA56S7oI4",
+  "title": "OOMKilled in Kubernetes? Fix It in 20 Seconds",
+  "short": true,
+  "published": "2026-12-02"
+ },
+ {
+  "id": "lkcncOQKZ4w",
+  "title": "Kubernetes Troubleshooting: Fix CrashLoopBackOff, ImagePullBackOff, OOMKilled & Pending",
+  "short": false,
+  "published": "2026-12-02"
+ },
+ {
+  "id": "MkmlJY2OYX0",
+  "title": "Zoho CRM Blueprint in 20 Seconds (Stop Skipped Steps)",
+  "short": true,
+  "published": "2026-11-28"
+ },
+ {
+  "id": "PFsM5a1_VWc",
+  "title": "Docker Image Too Big? Shrink It From 1 GB to Under 100 MB (6 Proven Steps)",
+  "short": false,
+  "published": "2026-11-28"
+ },
+ {
+  "id": "vAF066T9muk",
+  "title": "Prompt Injection: The AI Risk DevOps Engineers Miss",
+  "short": true,
+  "published": "2026-11-27"
+ },
+ {
+  "id": "1tHX900DtjM",
+  "title": "git reset vs git revert (Don't Break Main)",
+  "short": true,
+  "published": "2026-11-26"
+ },
+ {
+  "id": "u5zQ7zh4rVc",
+  "title": "Why Is My Lambda Slow? Cold Starts in 20 Seconds",
+  "short": true,
+  "published": "2026-11-25"
+ },
+ {
+  "id": "YzMXo1D-MSY",
+  "title": "EC2 vs Lambda vs Fargate: Which AWS Compute Should You Use? (Simple Decision Guide)",
+  "short": false,
+  "published": "2026-11-25"
+ }
+]
