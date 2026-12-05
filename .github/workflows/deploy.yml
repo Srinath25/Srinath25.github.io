@@ -30,6 +30,7 @@ jobs:
           missing=0
           for f in $(grep -ohE '"(assets|css|js)/[^"]+"' index.html js/main.js | tr -d '"' | sort -u); do
             case "$f" in *'$'*|*'{'*) continue;; esac
+            f="${f%%\?*}"   # drop cache-busting query strings
             [ -e "$f" ] || { echo "::error::missing $f"; missing=1; }
           done
           exit $missing

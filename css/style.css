@@ -584,3 +584,15 @@ html.case-open { overflow: hidden; }
 .video__meta { color: var(--muted); padding: 4px 6px 0; font-size: 11px; }
 .video__title { padding: 0 6px; font-weight: 600; font-size: 16px; line-height: 1.35; }
 @media (max-width: 960px) { .videos { grid-template-columns: 1fr; } }
+
+/* ---------------- "How this site is deployed" ---------------- */
+.deploy { margin-top: 48px; padding: 22px 24px; border-radius: 22px; border: 1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.04); display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 14px 24px; }
+.deploy__badge img { display: block; height: 20px; }
+.deploy p { color: rgba(255,255,255,.72); font-size: 15px; line-height: 1.55; }
+.deploy b { color: #fff; }
+.deploy code { font-family: var(--mono); font-size: .9em; padding: 2px 6px; border-radius: 6px; background: rgba(255,255,255,.1); color: #fff; }
+.deploy__links { display: flex; gap: 10px; flex-wrap: wrap; }
+.deploy__links a { display: inline-flex; align-items: center; gap: 8px; padding: 10px 14px; border-radius: 99px; background: rgba(255,255,255,.08); color: #fff; transition: background .3s, transform .4s var(--bounce); }
+.deploy__links a:hover { background: var(--blue); transform: translateY(-2px); }
+.deploy__links svg { width: 16px; height: 16px; }
+@media (max-width: 960px) { .deploy { grid-template-columns: 1fr; } }
