@@ -890,3 +890,21 @@ html.theme-anim, html.theme-anim *, html.theme-anim *::before { transition: back
 .ops__table th { color: rgba(255,255,255,.55); font-weight: 500; }
 @media (max-width: 1100px) { .ops__board { grid-template-columns: 1fr; } }
 @media (max-width: 720px) { .ops__tiles { grid-template-columns: repeat(2, 1fr); } .tile { min-height: 120px; } }
+
+/* =========================================================
+   Credentials: aligned cards + clean certificate flip
+   ========================================================= */
+.creds { padding-top: clamp(70px, 9vw, 130px); }
+.creds__grid { align-items: stretch; }
+.cred__icon { margin-bottom: 0; }
+.cred > .mono, .cert__front > .mono { margin-top: 28px; }
+/* the flip card: no box of its own, both faces share one grid cell so neither is clipped */
+.cred--cert, [data-theme="dark"] .cred--cert { padding: 0; background: transparent; box-shadow: none; overflow: visible; }
+.cert__inner { display: grid; height: 100%; min-height: 240px; transition: transform .8s cubic-bezier(.65, 0, .35, 1); }
+.cred--cert:hover .cert__inner { transform: rotateY(-6deg); }
+.cred--cert.is-flipped .cert__inner, .cred--cert.is-flipped:hover .cert__inner { transform: rotateY(180deg); }
+.cert__face, .cert__front { grid-area: 1 / 1; position: relative; inset: auto; height: auto; min-height: 0; }
+.cert__back { justify-content: flex-start; }
+.cert__back > .mono { margin-top: 0; }
+.cert__hint { margin-top: auto !important; padding-top: 18px; }
+@media (max-width: 960px) { .cert__inner { min-height: 0; } }
