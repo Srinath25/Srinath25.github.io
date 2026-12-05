@@ -194,69 +194,110 @@
         <div class="section-label mono"><span>(02)</span> Experience</div>
         <h2 class="section-title js-split-lines">Where I've<br />levelled up</h2>
 
-        <article class="job job--main reveal-up">
-          <header class="job__head">
-            <div class="job__icon"><i data-lucide="briefcase-business"></i></div>
-            <div>
-              <h3>DevOps Engineer &amp; Team Lead</h3>
-              <p>Ganavi Technologies LLP · Medgami / Supernova Platform · Bengaluru</p>
-            </div>
-            <span class="job__date mono">2025 — Present</span>
-          </header>
+        <!-- My career, rendered as a CI/CD run. Stages light up as you scroll. -->
+        <div class="run mono reveal-up" aria-hidden="true">
+          <span class="run__status js-run-status"><i class="run__dot"></i><span class="js-run-text">Queued</span></span>
+          <span class="run__name"><img src="assets/logos/si/githubactions.svg" alt="" title="" />career.yml</span>
+          <span class="run__meta">srinath-ravi / main</span>
+          <span class="run__meta">trigger: curiosity</span>
+          <span class="run__time">duration <b>5y+</b></span>
+        </div>
 
-          <div class="tabs" role="tablist">
-            <button class="tab is-active" role="tab" data-tab="infra"><i data-lucide="cloud"></i> Cloud &amp; Reliability</button>
-            <button class="tab" role="tab" data-tab="ai"><i data-lucide="sparkles"></i> AI &amp; Automation</button>
-            <button class="tab" role="tab" data-tab="lead"><i data-lucide="users"></i> Leadership</button>
-          </div>
+        <div class="pipeline js-pipeline">
+          <div class="pipeline__track" aria-hidden="true"><i class="pipeline__fill js-pipe-fill"></i></div>
+          <ol class="stages">
 
-          <div class="tab-panels">
-            <ul class="tab-panel is-active" data-panel="infra">
-              <li>Designed a <b>multi-strategy disaster recovery</b> architecture (Backup &amp; Restore, Pilot Light, Warm Standby, Active/Active) across 16 versioned CloudFormation stacks, using live Cost Explorer data to model cost vs. RTO for leadership.</li>
-              <li>Led <b>Amazon EKS upgrades (1.34 → 1.35)</b> across dev, QA, UAT and production — control plane, core add-ons and rolling node upgrades — with zero unplanned downtime.</li>
-              <li>Resolved recurring production incidents across a <b>950+ Lambda</b> estate and modernised 189 functions from end-of-life Python 3.9/3.10 to 3.13.</li>
-              <li>Hardened <b>Amazon Cognito for 14,000+ users</b> with Provisioned Concurrency on auth triggers and automated DR backup/restore Lambdas.</li>
-              <li>Designed least-privilege IAM, led a <b>Well-Architected review</b> and ran OWASP ZAP scans that caught a critical (CVSS 8.6) vulnerability before release.</li>
-              <li>Mapped a path to <b>~75–85% cost savings</b> on email across 28 mailboxes ahead of AWS WorkMail's retirement.</li>
-            </ul>
-            <ul class="tab-panel" data-panel="ai">
-              <li>Built a <b>Bedrock-powered pull-request reviewer</b> (CodeCommit → EventBridge → Lambda → Amazon Bedrock) that adds LLM code review to CI/CD.</li>
-              <li>Deployed an <b>internal LLM assistant</b> on AWS with Amazon Bedrock to support AI-augmented operations.</li>
-              <li>Building a <b>Zoho Zia AI agent</b> that answers learner questions for a healthcare academy, plus SalesIQ Zia chatbots across web and social.</li>
-              <li>Automated the full <b>webinar → LMS journey</b> (Excel → Zoho CRM → Marketing Automation → Backstage → TrainerCentral) so returning learners are auto-enrolled.</li>
-            </ul>
-            <ul class="tab-panel" data-panel="lead">
-              <li><b>Lead a team of 5</b> engineers and QA — sprint planning, task delegation and weekly status reporting to senior management.</li>
-              <li><b>Own dev, UAT and PROD</b> for client deliveries and act as the main technical contact for client stakeholders.</li>
-              <li><b>Mentor teammates</b> through structured hand-overs and documented runbooks, removing single points of failure.</li>
-            </ul>
-          </div>
-        </article>
+            <li class="stage">
+              <div class="stage__node" aria-hidden="true"><i class="stage__spin"></i><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+              <div class="stage__label mono"><span class="stage__job">01 · build</span><span class="stage__state js-stage-state">pending</span><span class="stage__dur">5y</span></div>
+              <article class="job">
+                <header class="job__head">
+                  <div class="job__icon job__icon--coral"><i data-lucide="terminal"></i></div>
+                  <div><h3>Junior DevOps Engineer</h3><p>Focus Edumatics</p></div>
+                  <span class="job__date mono">2019 — 2024</span>
+                </header>
+                <ul class="job__list">
+                  <li>Supported Linux servers and AWS environments (EC2, S3, IAM, VPC) — provisioning, patching and access management.</li>
+                  <li>Maintained <b>Jenkins CI jobs</b> and containerised apps with Docker, automating routine build and deploy tasks with Bash and Python.</li>
+                  <li>Set up CloudWatch monitoring, alerts and runbooks — <b>Outstanding Performer of the Year 2023</b>.</li>
+                </ul>
+                <div class="stage__steps"><span class="step"><img src="assets/logos/devicon/linux-original.svg" alt="" title="" />Linux</span><span class="step"><img src="assets/logos/devicon/amazonwebservices-original-wordmark.svg" alt="" title="" />AWS</span><span class="step"><img src="assets/logos/devicon/jenkins-original.svg" alt="" title="" />Jenkins</span><span class="step"><img src="assets/logos/devicon/docker-original.svg" alt="" title="" />Docker</span><span class="step"><img src="assets/logos/devicon/python-original.svg" alt="" title="" />Python</span></div>
+              </article>
+            </li>
 
-        <div class="job-row">
-          <article class="job reveal-up">
-            <header class="job__head">
-              <div class="job__icon job__icon--mint"><i data-lucide="server-cog"></i></div>
-              <div><h3>DevOps Engineer</h3><p>Mindshift Technologies</p></div>
-              <span class="job__date mono">Oct — Dec 2024</span>
-            </header>
-            <ul class="job__list">
-              <li>Automated 3+ CI/CD pipelines with Jenkins &amp; Argo CD — <b>30% faster deployments</b>.</li>
-              <li>Provisioned AWS with Terraform and set up Prometheus/Grafana for 4+ microservices — <b>20% better uptime</b>.</li>
-            </ul>
-          </article>
-          <article class="job reveal-up">
-            <header class="job__head">
-              <div class="job__icon job__icon--coral"><i data-lucide="terminal"></i></div>
-              <div><h3>Junior DevOps Engineer</h3><p>Focus Edumatics</p></div>
-              <span class="job__date mono">2019 — 2024</span>
-            </header>
-            <ul class="job__list">
-              <li>Supported Linux servers and AWS environments (EC2, S3, IAM, VPC) — provisioning, patching and access management.</li>
-              <li>Maintained <b>Jenkins CI jobs</b> and containerised apps with Docker, automating routine build and deploy tasks with Bash and Python.</li>
-              <li>Set up CloudWatch monitoring, alerts and runbooks — <b>Outstanding Performer of the Year 2023</b>.</li>
-            </ul>
-          </article>
+            <li class="stage">
+              <div class="stage__node" aria-hidden="true"><i class="stage__spin"></i><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+              <div class="stage__label mono"><span class="stage__job">02 · integrate</span><span class="stage__state js-stage-state">pending</span><span class="stage__dur">3m</span></div>
+              <article class="job">
+                <header class="job__head">
+                  <div class="job__icon job__icon--mint"><i data-lucide="server-cog"></i></div>
+                  <div><h3>DevOps Engineer</h3><p>Mindshift Technologies</p></div>
+                  <span class="job__date mono">Oct — Dec 2024</span>
+                </header>
+                <ul class="job__list">
+                  <li>Automated 3+ CI/CD pipelines with Jenkins &amp; Argo CD — <b>30% faster deployments</b>.</li>
+                  <li>Provisioned AWS with Terraform and set up Prometheus/Grafana for 4+ microservices — <b>20% better uptime</b>.</li>
+                </ul>
+                <div class="stage__steps"><span class="step"><img src="assets/logos/devicon/jenkins-original.svg" alt="" title="" />Jenkins</span><span class="step"><img src="assets/logos/devicon/argocd-original.svg" alt="" title="" />Argo CD</span><span class="step"><img src="assets/logos/devicon/terraform-original.svg" alt="" title="" />Terraform</span><span class="step"><img src="assets/logos/devicon/prometheus-original.svg" alt="" title="" />Prometheus</span><span class="step"><img src="assets/logos/devicon/grafana-original.svg" alt="" title="" />Grafana</span></div>
+              </article>
+            </li>
+
+            <li class="stage stage--prod">
+              <div class="stage__node" aria-hidden="true"><i class="stage__spin"></i><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+              <div class="stage__label mono"><span class="stage__job">03 · deploy → production</span><span class="stage__state js-stage-state">pending</span><span class="stage__dur">live</span></div>
+              <article class="job job--main">
+                <header class="job__head">
+                  <div class="job__icon"><i data-lucide="briefcase-business"></i></div>
+                  <div>
+                    <h3>DevOps Engineer &amp; Team Lead</h3>
+                    <p>Ganavi Technologies LLP · Medgami / Supernova Platform · Bengaluru</p>
+                  </div>
+                  <span class="job__date mono">2025 — Present</span>
+                </header>
+
+              <div class="tabs" role="tablist">
+                <button class="tab is-active" role="tab" data-tab="infra"><i data-lucide="cloud"></i> Cloud &amp; Reliability</button>
+                <button class="tab" role="tab" data-tab="ai"><i data-lucide="sparkles"></i> AI &amp; Automation</button>
+                <button class="tab" role="tab" data-tab="lead"><i data-lucide="users"></i> Leadership</button>
+              </div>
+
+              <div class="tab-panels">
+                <ul class="tab-panel is-active" data-panel="infra">
+                  <li>Designed a <b>multi-strategy disaster recovery</b> architecture (Backup &amp; Restore, Pilot Light, Warm Standby, Active/Active) across 16 versioned CloudFormation stacks, using live Cost Explorer data to model cost vs. RTO for leadership.</li>
+                  <li>Led <b>Amazon EKS upgrades (1.34 → 1.35)</b> across dev, QA, UAT and production — control plane, core add-ons and rolling node upgrades — with zero unplanned downtime.</li>
+                  <li>Resolved recurring production incidents across a <b>950+ Lambda</b> estate and modernised 189 functions from end-of-life Python 3.9/3.10 to 3.13.</li>
+                  <li>Hardened <b>Amazon Cognito for 14,000+ users</b> with Provisioned Concurrency on auth triggers and automated DR backup/restore Lambdas.</li>
+                  <li>Designed least-privilege IAM, led a <b>Well-Architected review</b> and ran OWASP ZAP scans that caught a critical (CVSS 8.6) vulnerability before release.</li>
+                  <li>Mapped a path to <b>~75–85% cost savings</b> on email across 28 mailboxes ahead of AWS WorkMail's retirement.</li>
+                </ul>
+                <ul class="tab-panel" data-panel="ai">
+                  <li>Built a <b>Bedrock-powered pull-request reviewer</b> (CodeCommit → EventBridge → Lambda → Amazon Bedrock) that adds LLM code review to CI/CD.</li>
+                  <li>Deployed an <b>internal LLM assistant</b> on AWS with Amazon Bedrock to support AI-augmented operations.</li>
+                  <li>Building a <b>Zoho Zia AI agent</b> that answers learner questions for a healthcare academy, plus SalesIQ Zia chatbots across web and social.</li>
+                  <li>Automated the full <b>webinar → LMS journey</b> (Excel → Zoho CRM → Marketing Automation → Backstage → TrainerCentral) so returning learners are auto-enrolled.</li>
+                </ul>
+                <ul class="tab-panel" data-panel="lead">
+                  <li><b>Lead a team of 5</b> engineers and QA — sprint planning, task delegation and weekly status reporting to senior management.</li>
+                  <li><b>Own dev, UAT and PROD</b> for client deliveries and act as the main technical contact for client stakeholders.</li>
+                  <li><b>Mentor teammates</b> through structured hand-overs and documented runbooks, removing single points of failure.</li>
+                </ul>
+              </div>
+                <div class="stage__steps"><span class="step"><img src="assets/logos/aws/AmazonElasticKubernetesService.svg" alt="" title="" />EKS</span><span class="step"><img src="assets/logos/aws/AWSLambda.svg" alt="" title="" />Lambda</span><span class="step"><img src="assets/logos/aws/AmazonBedrock.svg" alt="" title="" />Bedrock</span><span class="step"><img src="assets/logos/aws/AWSCloudFormation.svg" alt="" title="" />CloudFormation</span><span class="step"><img src="assets/logos/aws/AmazonCognito.svg" alt="" title="" />Cognito</span><span class="step"><img src="assets/logos/si/claude.svg" alt="" title="" />Claude</span><span class="step"><img src="assets/logos/si/modelcontextprotocol.svg" alt="" title="" />MCP</span></div>
+              </article>
+            </li>
+
+            <li class="stage stage--gate">
+              <div class="stage__node" aria-hidden="true"><i data-lucide="user-check"></i></div>
+              <div class="stage__label mono"><span class="stage__job">04 · next release</span><span class="stage__state">waiting for review</span></div>
+              <div class="gate">
+                <div>
+                  <h3>Your team could be the next environment.</h3>
+                  <p>Open to DevOps, Cloud &amp; AIOps roles. <span class="mono">Required reviewer: you</span></p>
+                </div>
+                <a href="#contact" class="btn btn--dark" data-magnetic><span>Approve &amp; deploy</span><svg viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></a>
+              </div>
+            </li>
+          </ol>
         </div>
       </div>
     </section>

@@ -220,6 +220,77 @@
     hasGSAP && ScrollTrigger.refresh();
   }));
 
+  /* ---------------- Career pipeline: stages run as the line passes them ---------------- */
+  (function careerPipeline() {
+    const pipe = $(".js-pipeline");
+    if (!pipe) return;
+    const track = $(".pipeline__track", pipe), fill = $(".js-pipe-fill", pipe);
+    const run = $(".run"), runText = $(".js-run-text");
+    const all = $$(".stage", pipe);
+    const stages = all.filter((s) => !s.classList.contains("stage--gate"));
+    const words = (s) => s.classList.contains("stage--prod")
+      ? { running: "deploying…", done: "live in production" }
+      : { running: "running…", done: "success" };
+    const setState = (s, state) => {
+      if (s.dataset.state === state) return;
+      s.dataset.state = state;
+      s.classList.toggle("is-running", state === "running");
+      s.classList.toggle("is-done", state === "done");
+      $(".js-stage-state", s).textContent = state === "pending" ? "pending" : words(s)[state];
+    };
+    const setRun = (state, text) => {
+      if (run.dataset.state === state && runText.textContent === text) return;
+      run.dataset.state = state; runText.textContent = text;
+    };
+
+    if (reduced || !hasGSAP) {
+      stages.forEach((s) => setState(s, "done"));
+      fill.style.setProperty("--p", "100%");
+      setRun("success", "Success · deployed to production");
+      return;
+    }
+
+    // the rail runs from the first node to the approval gate's node
+    const gateNode = $(".stage--gate .stage__node", pipe);
+    const measure = () => {
+      const p = pipe.getBoundingClientRect(), g = gateNode.getBoundingClientRect();
+      track.style.bottom = "auto";
+      track.style.height = Math.max(0, g.top + g.height / 2 - p.top - 10) + "px";
+    };
+    measure();
+    addEventListener("resize", measure);
+    document.fonts && document.fonts.ready.then(measure);
+    addEventListener("load", measure);
+    new ResizeObserver(() => { measure(); request(); }).observe(pipe);
+    $$(".tab").forEach((t) => t.addEventListener("click", () => requestAnimationFrame(() => { measure(); request(); })));
+
+    let queued = false;
+    const update = () => {
+      queued = false;
+      const tr = track.getBoundingClientRect();
+      if (tr.top > innerHeight * 1.2 || tr.bottom < -innerHeight * 0.2) return;
+      const h = tr.height;
+      const px = clamp(innerHeight * 0.6 - tr.top, 0, h); // the line's head follows 60% down the viewport
+      fill.style.setProperty("--p", ((px / h) * 100).toFixed(2) + "%");
+      fill.style.setProperty("--head", px > 0 && px < h ? 1 : 0);
+      const ys = all.map((s) => { const n = $(".stage__node", s).getBoundingClientRect(); return n.top + n.height / 2 - tr.top; });
+      let running = -1;
+      stages.forEach((s, i) => {
+        const state = px >= ys[i + 1] ? "done" : px >= ys[i] ? "running" : "pending";
+        if (state === "running") running = i;
+        setState(s, state);
+      });
+      if (stages.every((s) => s.dataset.state === "done")) setRun("success", "Success · deployed to production");
+      else if (running >= 0) setRun("running", `In progress · stage ${running + 1}/${stages.length}`);
+      else setRun("queued", "Queued");
+    };
+    const request = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
+    addEventListener("scroll", request, { passive: true });
+    addEventListener("resize", request);
+    lenis && lenis.on("scroll", request);
+    update();
+  })();
+
   /* ---------------- Project hover light + tilt ---------------- */
   const tilt = (el, target, amt) => {
     el.addEventListener("pointermove", (e) => {
