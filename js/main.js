@@ -33,6 +33,13 @@
     codecommit: AW("AWSCodeCommit"), aurora: AW("AmazonAurora"), nodejs: DI("nodejs"),
     harness: HARNESS,
   };
+  const SKILL_NAME = {
+    aws: "AWS", kubernetes: "Kubernetes", claude: "Claude", mcp: "MCP", gcp: "Google Cloud", harness: "Harness Engineering",
+    docker: "Docker", terraform: "Terraform", argocd: "Argo CD", bedrock: "Bedrock", lambda: "Lambda", jenkins: "Jenkins",
+    python: "Python", fastapi: "FastAPI", grafana: "Grafana", prometheus: "Prometheus", iam: "IAM", cognito: "Cognito",
+    eks: "EKS", cloudformation: "CloudFormation", githubactions: "GitHub Actions", gitlab: "GitLab CI", ansible: "Ansible",
+    sonarqube: "SonarQube", linux: "Linux", react: "React", zoho: "Zoho",
+  };
   if (window.lucide) lucide.createIcons({ attrs: { "stroke-width": 1.6 } });
 
   if (reduced || !hasGSAP) document.documentElement.classList.add("reduced");
@@ -54,6 +61,8 @@
     else if (typeof target === "number") window.scrollTo({ top: target, behavior: "smooth" });
     else target.scrollIntoView({ behavior: "smooth" });
   };
+  // shared with js/extras.js (terminal, command palette, dashboard, architecture map, theme)
+  const site = (window.site = { scrollTo, LOGO, SKILL_NAME, getLenis: () => lenis, reduced, finePointer, hasGSAP, openCase: null, pokeSkill: null });
   $$('a[href^="#"]').forEach((a) => a.addEventListener("click", (e) => {
     const id = a.getAttribute("href");
     e.preventDefault();
@@ -363,8 +372,10 @@
     const body = $(".case__body", dlg);
     const esc = (t) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;");
     const icon = (k) => k.startsWith("lucide:") ? `<i data-lucide="${k.slice(7)}"></i>` : `<img src="${LOGO[k]}" alt="" />`;
-    let opener = null;
-    const open = (key, from) => {
+    let opener = null, morphFrom = null;
+    const inner = $(".case__inner", dlg);
+    const canMorph = () => !!document.startViewTransition && !reduced;
+    const open = (key, from, card) => {
       const c = CASES[key]; if (!c) return;
       opener = from;
       body.innerHTML = `
@@ -378,11 +389,38 @@
         </div>
         <div class="tags mono">${c.stack.map((s) => `<span>${esc(s)}</span>`).join("")}</div>`;
       if (window.lucide) lucide.createIcons({ attrs: { "stroke-width": 1.6 } });
-      dlg.showModal();
-      lenis && lenis.stop();
-      document.documentElement.classList.add("case-open");
+      const show = () => {
+        dlg.showModal();
+        lenis && lenis.stop();
+        document.documentElement.classList.add("case-open");
+      };
+      morphFrom = card ? $(".project__media", card) : null;
+      if (morphFrom && canMorph()) {
+        // the project image grows into the case-study panel
+        dlg.classList.add("is-morph");
+        morphFrom.style.viewTransitionName = "case-morph";
+        const t = document.startViewTransition(() => {
+          morphFrom.style.viewTransitionName = "";
+          inner.style.viewTransitionName = "case-morph";
+          show();
+        });
+        t.finished.finally(() => (inner.style.viewTransitionName = ""));
+      } else { dlg.classList.remove("is-morph"); show(); }
     };
-    const close = () => dlg.open && dlg.close();
+    site.openCase = (key) => open(key, null, $(`.project[data-case="${key}"]`));
+    const close = () => {
+      if (!dlg.open) return;
+      if (morphFrom && canMorph() && morphFrom.getBoundingClientRect().bottom > 0 && morphFrom.getBoundingClientRect().top < innerHeight) {
+        inner.style.viewTransitionName = "case-morph";
+        const t = document.startViewTransition(() => {
+          inner.style.viewTransitionName = "";
+          dlg.close();
+          morphFrom.style.viewTransitionName = "case-morph";
+        });
+        t.finished.finally(() => { if (morphFrom) morphFrom.style.viewTransitionName = ""; });
+      } else dlg.close();
+    };
+    dlg.addEventListener("cancel", (e) => { e.preventDefault(); close(); }); // Esc
     dlg.addEventListener("close", () => {
       lenis && lenis.start();
       document.documentElement.classList.remove("case-open");
@@ -392,8 +430,8 @@
     dlg.addEventListener("click", (e) => e.target === dlg && close()); // click on the backdrop
     $$(".project[data-case]").forEach((p) => {
       const btn = $(".case-btn", p);
-      p.addEventListener("click", () => open(p.dataset.case, btn));
-      btn.addEventListener("click", (e) => { e.stopPropagation(); open(p.dataset.case, btn); });
+      p.addEventListener("click", () => open(p.dataset.case, btn, p));
+      btn.addEventListener("click", (e) => { e.stopPropagation(); open(p.dataset.case, btn, p); });
     });
   })();
 
@@ -464,7 +502,11 @@
       ["claude", ""], ["mcp", ""], ["gcp", ""], ["kubernetes", ""],
     ];
     const palette = ["#ffffff", "#f6f7fb", "#fff4cc", "#e6ecff", "#ddf7ee", "#efe8ff", "#ffe6df"];
-    let started = false;
+    let started = false, pokeNow = null, pending = null;
+    site.pokeSkill = (name) => {
+      scrollTo(box);
+      if (pokeNow) setTimeout(() => pokeNow(name), 1100); else pending = name;
+    };
 
     const start = () => {
       started = true;
@@ -499,8 +541,17 @@
         el.addEventListener("pointerdown", () => {
           if (!finePointer) Body.setVelocity(body, { x: (Math.random() - 0.5) * 12, y: -14 - Math.random() * 6 });
         });
-        return { el, body, w, h };
+        return { el, body, w, h, name };
       });
+      pokeNow = (name) => {
+        const it = items.find((i) => i.name === name) || items.find((i) => i.el.title === name);
+        if (!it) return;
+        Body.setPosition(it.body, { x: clamp(it.body.position.x, it.w, W - it.w), y: Math.min(it.body.position.y, H - 120) });
+        Body.setVelocity(it.body, { x: (Math.random() - 0.5) * 6, y: -18 });
+        it.el.classList.remove("is-poked"); void it.el.offsetWidth; it.el.classList.add("is-poked");
+        setTimeout(() => it.el.classList.remove("is-poked"), 2600);
+      };
+      if (pending) { const n = pending; pending = null; setTimeout(() => pokeNow(n), 1400); }
 
       if (finePointer) {
         const m = Mouse.create(box);
@@ -628,7 +679,7 @@
       const a = Math.random() * Math.PI * 2;
       mesh.position.set(Math.cos(a) * 20, Math.sin(a) * 20, (Math.random() - 0.5) * 3);
       scene.add(mesh);
-      balls.push({ mesh, f, r, v: new THREE.Vector3(), m: r * r * r, ring: 1.02 + Math.random() * (stacked ? 0.1 : 0.35) });
+      balls.push({ key, mesh, f, r, v: new THREE.Vector3(), m: r * r * r, ring: 1.02 + Math.random() * (stacked ? 0.1 : 0.35) });
     }
 
     const center = new THREE.Vector3();
@@ -660,8 +711,22 @@
       tmp.subVectors(b.mesh.position, center).normalize();
       b.v.addScaledVector(tmp, (2 + Math.random() * 2) / Math.cbrt(b.m));
     });
+    // hover a bubble → its name; click → jump to it in the toolbox
+    const tip = document.createElement("div");
+    tip.className = "bubble-tip mono"; tip.setAttribute("aria-hidden", "true");
+    heroEl.appendChild(tip);
+    let hovered = null;
+    const pickBall = () => {
+      let best = null, bd = Infinity;
+      for (const b of balls) {
+        const d = Math.hypot(b.mesh.position.x - mouseWorld.x, b.mesh.position.y - mouseWorld.y);
+        if (d < b.r * 1.08 && d < bd) { best = b; bd = d; }
+      }
+      return best;
+    };
     heroEl.addEventListener("pointerdown", (e) => {
       if (e.target.closest(".js-avatar")) return;
+      if (hovered && !e.target.closest("a, button")) { site.pokeSkill && site.pokeSkill(SKILL_NAME[hovered.key]); return; }
       balls.forEach((b) => {
         tmp.subVectors(b.mesh.position, mouseWorld);
         const d = Math.max(tmp.length(), 0.5);
@@ -683,6 +748,15 @@
       ringR = (ar.width / 2) * wpp;
       for (const b of balls) { b.r = b.f * ringR; b.m = b.r ** 3; b.mesh.scale.setScalar(b.r); }
       if (mouseActive) toWorld(mouse.x, mouse.y, mouseWorld); else mouseWorld.set(999, 999, 0);
+      const overUI = mouseActive && document.elementFromPoint(mouse.x, mouse.y)?.closest("a, button, .js-avatar, .sticker, .bubble");
+      const h = mouseActive && !overUI && finePointer ? pickBall() : null;
+      if (h !== hovered) {
+        hovered = h;
+        tip.classList.toggle("is-on", !!h);
+        heroEl.classList.toggle("is-over-bubble", !!h);
+        if (h) tip.innerHTML = `${SKILL_NAME[h.key] || h.key}<small>click to find it in my toolbox</small>`;
+      }
+      if (hovered) { const hr = heroEl.getBoundingClientRect(); tip.style.transform = `translate(${mouse.x - hr.left + 18}px, ${mouse.y - hr.top + 18}px)`; }
 
       for (const b of balls) {
         const p = b.mesh.position;
@@ -697,7 +771,8 @@
         // cursor repulsion
         tmp.subVectors(p, mouseWorld);
         const md = tmp.length(), minD = b.r + 1.4;
-        if (md < minD && md > 0.0001) b.v.addScaledVector(tmp.normalize(), ((minD - md) / minD) * 50 * dt);
+        if (b === hovered) b.v.multiplyScalar(0.9);
+        else if (md < minD && md > 0.0001) b.v.addScaledVector(tmp.normalize(), ((minD - md) / minD) * 50 * dt);
         b.v.multiplyScalar(Math.pow(0.15, dt));
       }
       for (let i = 0; i < balls.length; i++) for (let j = i + 1; j < balls.length; j++) {

@@ -1,0 +1,46 @@
+{
+ "generated": "2026-12-05T17:09:46+00:00",
+ "deploys": 4,
+ "runs": 4,
+ "success_rate": 100.0,
+ "last_deploy": "2026-12-05T17:00:52Z",
+ "last_sha": "ad1e8d8",
+ "median_duration_s": 24,
+ "commits": 4,
+ "days_without_failure": 0,
+ "had_failure": false,
+ "recent": [
+  {
+   "n": 1,
+   "ok": true,
+   "s": 24,
+   "at": "2026-12-05T16:49:55Z",
+   "sha": "6e398d0",
+   "event": "push"
+  },
+  {
+   "n": 2,
+   "ok": true,
+   "s": 27,
+   "at": "2026-12-05T16:54:24Z",
+   "sha": "aba35a6",
+   "event": "push"
+  },
+  {
+   "n": 3,
+   "ok": true,
+   "s": 25,
+   "at": "2026-12-05T16:55:33Z",
+   "sha": "069eda4",
+   "event": "push"
+  },
+  {
+   "n": 4,
+   "ok": true,
+   "s": 24,
+   "at": "2026-12-05T17:00:52Z",
+   "sha": "ad1e8d8",
+   "event": "push"
+  }
+ ]
+}

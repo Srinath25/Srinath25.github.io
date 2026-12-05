@@ -9,6 +9,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
   pages: write
   id-token: write
 
@@ -24,6 +25,11 @@ jobs:
 
       - name: Refresh latest videos
         run: python3 scripts/fetch_videos.py assets/videos.json
+
+      - name: Collect live delivery stats (deploys, success rate, build times)
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/ops_stats.py assets/ops.json
 
       - name: Check every local asset referenced by the page exists
         run: |

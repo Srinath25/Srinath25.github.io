@@ -31,6 +31,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css?v=dev" />
+  <script>try { if (localStorage.getItem("theme") === "dark") document.documentElement.dataset.theme = "dark"; } catch (e) {}</script>
 
   <script type="importmap">
     {
@@ -69,6 +70,8 @@
     </a>
     <div class="header__status mono"><i class="pulse"></i> All systems operational · Bengaluru</div>
     <div class="header__actions">
+      <button class="theme-btn js-theme" type="button" aria-label="Switch to on-call (dark) mode" aria-pressed="false" data-magnetic><i data-lucide="moon"></i><i data-lucide="sun"></i></button>
+      <button class="cmdk-btn js-cmdk mono" type="button" aria-label="Open command palette"><i data-lucide="command"></i><kbd>Ctrl K</kbd></button>
       <a href="#contact" class="btn btn--pill" data-magnetic><span>Let's talk</span><svg viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg></a>
       <button class="menu-btn" aria-label="Open menu" aria-expanded="false" data-magnetic><i></i><i></i></button>
     </div>
@@ -81,9 +84,11 @@
         <li><a href="#top"><span class="mono">01</span>Home</a></li>
         <li><a href="#about"><span class="mono">02</span>About</a></li>
         <li><a href="#experience"><span class="mono">03</span>Experience</a></li>
-        <li><a href="#work"><span class="mono">04</span>Work</a></li>
-        <li><a href="#skills"><span class="mono">05</span>Toolbox</a></li>
-        <li><a href="#contact"><span class="mono">06</span>Contact</a></li>
+        <li><a href="#platform"><span class="mono">04</span>Platform</a></li>
+        <li><a href="#work"><span class="mono">05</span>Work</a></li>
+        <li><a href="#skills"><span class="mono">06</span>Toolbox</a></li>
+        <li><a href="#ops"><span class="mono">07</span>Live ops</a></li>
+        <li><a href="#contact"><span class="mono">08</span>Contact</a></li>
       </ul>
       <div class="menu__foot mono">
         <a href="mailto:sritharun256@gmail.com">sritharun256@gmail.com</a>
@@ -302,11 +307,42 @@
       </div>
     </section>
 
+    <!-- ============ ARCHITECTURE MAP ============ -->
+    <section class="platform" id="platform">
+      <div class="container">
+        <div class="platform__head">
+          <div>
+            <div class="section-label mono"><span>(03)</span> The platform, mapped</div>
+            <h2 class="section-title js-split-lines">What I keep<br />running</h2>
+          </div>
+          <p class="platform__intro">A simplified map of the AWS platform I look after. <b>Hover</b> any part to see how it connects, <b>click</b> for the story, or trace a request end to end.</p>
+        </div>
+        <div class="arch js-arch" data-cursor-hide>
+          <div class="arch__toolbar">
+            <button class="btn btn--dark arch__trace js-trace" type="button"><span>Trace a request</span><i data-lucide="play"></i></button>
+            <span class="arch__legend mono"><i class="lg lg--req"></i>request path <i class="lg lg--async"></i>async / replication</span>
+          </div>
+          <div class="arch__scroll">
+            <div class="arch__canvas">
+              <svg class="arch__edges" viewBox="0 0 1200 640" preserveAspectRatio="none" aria-hidden="true"></svg>
+              <div class="arch__zones" aria-hidden="true"></div>
+              <div class="arch__nodes"></div>
+            </div>
+          </div>
+          <div class="arch__info" aria-live="polite">
+            <span class="arch__info-tag mono">Tip</span>
+            <h3>Pick any part of the platform</h3>
+            <p>Each box is a real piece of what I build and run — from sign-in for 14,000+ users to a 950+ function serverless estate.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ============ WORK ============ -->
     <section class="work" id="work">
       <div class="container">
         <div class="work__head">
-          <div class="section-label mono"><span>(03)</span> Selected work</div>
+          <div class="section-label mono"><span>(04)</span> Selected work</div>
           <h2 class="section-title js-split-lines">Things I've<br />built &amp; shipped</h2>
         </div>
 
@@ -404,7 +440,7 @@
       <div class="container">
         <div class="skills__head">
           <div>
-            <div class="section-label mono"><span>(04)</span> Toolbox</div>
+            <div class="section-label mono"><span>(05)</span> Toolbox</div>
             <h2 class="section-title js-split-lines">Toss my<br />toolbox around</h2>
           </div>
           <p class="skills__hint mono">↓ Grab, throw and stack the tools. Gravity included, no YAML needed.</p>
@@ -429,13 +465,50 @@
       </div>
     </section>
 
+    <!-- ============ LIVE OPS ============ -->
+    <section class="ops" id="ops">
+      <div class="container">
+        <div class="ops__head">
+          <div>
+            <div class="section-label mono"><span>(06)</span> Live ops</div>
+            <h2 class="section-title js-split-lines">This site,<br />in production</h2>
+          </div>
+          <p class="ops__intro">Real numbers from this site's own GitHub Actions pipeline, collected on every deploy. <span class="mono js-ops-asof"></span></p>
+        </div>
+        <div class="ops__board js-ops">
+          <div class="ops__tiles"></div>
+          <figure class="ops__chart">
+            <figcaption><b>Build time per deploy</b><span class="mono">seconds · last <span class="js-ops-n">0</span> runs</span></figcaption>
+            <div class="ops__plot" role="img" aria-label="Bar chart of build time for each recent deploy"></div>
+            <details class="ops__table"><summary class="mono">View as table</summary><div></div></details>
+          </figure>
+        </div>
+      </div>
+    </section>
+
     <!-- ============ CREDENTIALS ============ -->
     <section class="creds">
       <div class="container creds__grid">
-        <div class="cred reveal-up" data-tilt>
-          <div class="cred__icon"><img class="logo" src="assets/logos/devicon/amazonwebservices-original-wordmark.svg" alt="AWS" loading="lazy" /></div>
-          <span class="mono">Certification</span>
-          <h3>AWS Certified Solutions Architect – Associate</h3>
+        <div class="cred cred--cert js-cert reveal-up" role="button" tabindex="0" aria-pressed="false" aria-label="AWS certification — flip for details" data-cursor="Flip">
+          <div class="cert__inner">
+            <div class="cert__face cert__front">
+              <div class="cred__icon"><img class="logo" src="assets/logos/devicon/amazonwebservices-original-wordmark.svg" alt="AWS" loading="lazy" /></div>
+              <span class="mono">Certification</span>
+              <h3>AWS Certified Solutions Architect – Associate</h3>
+              <span class="cert__hint mono"><i data-lucide="rotate-3d"></i> Click to flip</span>
+            </div>
+            <div class="cert__face cert__back">
+              <span class="mono">Validated by AWS</span>
+              <h3>What it proves</h3>
+              <ul class="cert__list">
+                <li><i data-lucide="shield-check"></i> Design secure architectures</li>
+                <li><i data-lucide="life-buoy"></i> Design resilient architectures</li>
+                <li><i data-lucide="gauge"></i> Design high-performing architectures</li>
+                <li><i data-lucide="piggy-bank"></i> Design cost-optimised architectures</li>
+              </ul>
+              <a class="cert__verify" href="https://www.linkedin.com/in/srinath-ravi-72a2a41a3/details/certifications/" target="_blank" rel="noopener">Verify on LinkedIn <i data-lucide="arrow-up-right"></i></a>
+            </div>
+          </div>
         </div>
         <div class="cred cred--yellow reveal-up" data-tilt>
           <div class="cred__icon"><i data-lucide="graduation-cap"></i></div>
@@ -455,7 +528,7 @@
     <!-- ============ CONTACT ============ -->
     <footer class="contact" id="contact">
       <div class="container">
-        <div class="section-label mono"><span>(05)</span> Contact</div>
+        <div class="section-label mono"><span>(07)</span> Contact</div>
         <h2 class="contact__title">
           <span class="line"><span>Let's build</span></span>
           <span class="line"><span>something <em>reliable.</em></span></span>
@@ -507,5 +580,6 @@
   <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <script src="js/main.js?v=dev"></script>
+  <script src="js/extras.js?v=dev"></script>
 </body>
 </html>
