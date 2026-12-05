@@ -43,7 +43,7 @@
   if (window.lucide) lucide.createIcons({ attrs: { "stroke-width": 1.6 } });
 
   if (reduced || !hasGSAP) document.documentElement.classList.add("reduced");
-  if (hasGSAP) gsap.registerPlugin(ScrollTrigger);
+  if (hasGSAP) { gsap.registerPlugin(ScrollTrigger); ScrollTrigger.config({ ignoreMobileResize: true }); }
 
   /* ---------------- Smooth scroll ---------------- */
   let lenis = null;
@@ -92,6 +92,7 @@
   let lastY = 0;
   const onScroll = (y) => {
     header.classList.toggle("is-scrolled", y > 60);
+    if (Math.abs(y - lastY) < 8) return; // ignore touch jitter so the header doesn't flicker
     if (!document.body.classList.contains("menu-open")) header.classList.toggle("is-hidden", y > lastY && y > 200);
     lastY = y;
   };
@@ -606,7 +607,7 @@
     let renderer;
     try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" }); }
     catch (err) { console.warn("WebGL unavailable:", err); canvas.remove(); return; }
-    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    renderer.setPixelRatio(Math.min(devicePixelRatio, innerWidth < 720 ? 1.5 : 2));
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.05;
@@ -663,9 +664,10 @@
     const mobile = innerWidth < 720;
     const stacked = innerWidth <= 960; // avatar sits above the headline: keep bubbles in a tight ring
     const COUNT = mobile ? 12 : stacked ? 16 : 24;
+    const ORBIT = mobile ? 0.06 : stacked ? 0.25 : 0.9; // orbit speed: slower on small screens so the logos are readable
     const balls = [];
     for (let i = 0; i < COUNT; i++) {
-      const f = stacked ? 0.11 + Math.random() ** 1.5 * 0.07 : 0.12 + Math.random() ** 1.5 * 0.13; // size relative to the avatar radius
+      const f = mobile ? 0.17 + Math.random() ** 1.5 * 0.07 : stacked ? 0.11 + Math.random() ** 1.5 * 0.07 : 0.12 + Math.random() ** 1.5 * 0.13; // size relative to the avatar radius
       const r = f * 3;
       const mesh = new THREE.Group();
       mesh.add(new THREE.Mesh(geo, mats[i % mats.length]));
@@ -690,8 +692,11 @@
     let attract = 0, mouseActive = false;
     const heroEl = $(".hero");
 
+    let lastW = 0, lastH = 0;
     const resize = () => {
       const w = canvas.clientWidth, h = canvas.clientHeight;
+      if (w === lastW && h === lastH) return; // resizing the canvas clears it: skip no-op resizes
+      lastW = w; lastH = h;
       renderer.setSize(w, h, false);
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
@@ -765,8 +770,8 @@
         const target = ringR * b.ring + b.r;
         // spring toward a ring around the avatar + slow orbit
         const pull = (target - d) * 2.2 * attract;
-        b.v.x += (tmp.x / d) * pull * dt + (-tmp.y / d) * 0.9 * attract * dt;
-        b.v.y += (tmp.y / d) * pull * dt + (tmp.x / d) * 0.9 * attract * dt;
+        b.v.x += (tmp.x / d) * pull * dt + (-tmp.y / d) * ORBIT * attract * dt;
+        b.v.y += (tmp.y / d) * pull * dt + (tmp.x / d) * ORBIT * attract * dt;
         b.v.z += -p.z * 3 * dt;
         // cursor repulsion
         tmp.subVectors(p, mouseWorld);
