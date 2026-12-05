@@ -665,7 +665,7 @@
     const COUNT = mobile ? 12 : stacked ? 16 : 24;
     const balls = [];
     for (let i = 0; i < COUNT; i++) {
-      const f = stacked ? 0.11 + Math.random() ** 1.5 * 0.07 : 0.12 + Math.random() ** 1.5 * 0.1; // size relative to the avatar radius
+      const f = stacked ? 0.11 + Math.random() ** 1.5 * 0.07 : 0.12 + Math.random() ** 1.5 * 0.13; // size relative to the avatar radius
       const r = f * 3;
       const mesh = new THREE.Group();
       mesh.add(new THREE.Mesh(geo, mats[i % mats.length]));
@@ -679,11 +679,11 @@
       const a = Math.random() * Math.PI * 2;
       mesh.position.set(Math.cos(a) * 20, Math.sin(a) * 20, (Math.random() - 0.5) * 3);
       scene.add(mesh);
-      balls.push({ key, mesh, f, r, v: new THREE.Vector3(), m: r * r * r, ring: stacked ? 1.04 + (i % 2) * 0.1 : (i % 2 ? 1.36 : 1.08), ang: (i / COUNT) * Math.PI * 2 });
+      balls.push({ key, mesh, f, r, v: new THREE.Vector3(), m: r * r * r, ring: 1.02 + Math.random() * (stacked ? 0.1 : 0.35) });
     }
 
     const center = new THREE.Vector3();
-    let ringR = 3, spin = 0;
+    let ringR = 3;
     let wpp = 0.01; // world units per CSS pixel
     const mouseWorld = new THREE.Vector3(999, 999, 0);
     const tmp = new THREE.Vector3(), relV = new THREE.Vector3();
@@ -758,14 +758,15 @@
       }
       if (hovered) { const hr = heroEl.getBoundingClientRect(); tip.style.transform = `translate(${mouse.x - hr.left + 18}px, ${mouse.y - hr.top + 18}px)`; }
 
-      spin += dt * 0.05;
       for (const b of balls) {
         const p = b.mesh.position;
-        // each bubble has its own slot on an even ring around the avatar; the ring turns slowly
-        const R = ringR * b.ring + b.r, a = b.ang + spin;
-        const tx = center.x + Math.cos(a) * R, ty = center.y + Math.sin(a) * R;
-        b.v.x += (tx - p.x) * 1.6 * attract * dt;
-        b.v.y += (ty - p.y) * 1.6 * attract * dt;
+        tmp.subVectors(p, center); tmp.z = 0;
+        const d = tmp.length() || 0.001;
+        const target = ringR * b.ring + b.r;
+        // spring toward a ring around the avatar + slow orbit
+        const pull = (target - d) * 2.2 * attract;
+        b.v.x += (tmp.x / d) * pull * dt + (-tmp.y / d) * 0.9 * attract * dt;
+        b.v.y += (tmp.y / d) * pull * dt + (tmp.x / d) * 0.9 * attract * dt;
         b.v.z += -p.z * 3 * dt;
         // cursor repulsion
         tmp.subVectors(p, mouseWorld);
