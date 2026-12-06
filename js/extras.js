@@ -316,29 +316,33 @@
     if (!root) return;
     const L = site.LOGO || {};
     const A = (n) => `assets/logos/aws/${n}.svg`;
-    // x / y on a 1200 × 640 board
+    // x / y on a 1200 × 640 board — an anonymised version of the production network diagram
     const N = [
-      { id: "users", x: 78, y: 300, icon: "lucide:users", t: "Users", s: "web & mobile", d: "People using the platform from the browser and mobile — every request starts here." },
-      { id: "cdn", x: 240, y: 300, icon: A("AmazonCloudFront"), t: "CloudFront", s: "edge / CDN", d: "Content delivery at the edge in front of the web app and APIs." },
-      { id: "api", x: 405, y: 300, icon: A("AmazonAPIGateway"), t: "API Gateway · ALB", s: "routing", d: "API Gateway and Application Load Balancers route each request to serverless or container back ends." },
-      { id: "auth", x: 400, y: 95, icon: L.cognito, t: "Cognito", s: "14,000+ users", d: "Sign-in for 14,000+ users. I enabled Provisioned Concurrency on the auth triggers to cut cold-start latency and built automated DR backup / restore Lambdas." },
-      { id: "fn", x: 600, y: 220, icon: L.lambda, t: "Lambda", s: "950+ functions", d: "A 950+ function serverless estate. I resolved recurring production incidents and moved 189 functions from end-of-life Python 3.9 / 3.10 to 3.13." },
-      { id: "k8s", x: 600, y: 410, icon: L.eks, t: "Amazon EKS", s: "dev · qa · uat · prod", d: "Kubernetes on EKS across four environments — I led the 1.34 → 1.35 upgrade (control plane, add-ons, rolling nodes) with zero unplanned downtime." },
-      { id: "bus", x: 800, y: 95, icon: L.eventbridge, t: "EventBridge · SQS", s: "event-driven", d: "Events and queues decouple services so work happens asynchronously and retries are safe." },
-      { id: "graph", x: 820, y: 250, icon: L.neptune, t: "Neptune", s: "graph database", d: "The platform's graph database — I diagnosed and fixed recurring production query failures." },
-      { id: "data", x: 820, y: 410, icon: A("AmazonDynamoDB"), t: "DynamoDB · Aurora", s: "data stores", d: "Managed key-value and relational data stores behind the services." },
-      { id: "dr", x: 1060, y: 330, icon: A("AWSBackup"), t: "Standby region", s: "disaster recovery", d: "Four DR strategies — Backup & Restore, Pilot Light, Warm Standby, Active/Active — as 16 versioned CloudFormation stacks, priced with live Cost Explorer data.", cs: "dr" },
-      { id: "obs", x: 1060, y: 95, icon: L.cloudwatch, t: "Observability", s: "CloudWatch · Grafana", d: "CloudWatch, Prometheus and Grafana with SLO-based monitoring — the first stop for incident response and root-cause analysis." },
-      { id: "ci", x: 230, y: 545, icon: A("AWSCodePipeline"), t: "CI/CD", s: "Pipeline · Jenkins · Argo CD", d: "CodePipeline / CodeBuild, Jenkins, GitHub Actions and Argo CD ship every change to serverless and Kubernetes.", cs: "gitops" },
-      { id: "ai", x: 600, y: 570, icon: L.bedrock, t: "Amazon Bedrock", s: "LLM automation", d: "Bedrock powers the LLM pull-request reviewer in CI/CD and an internal AI assistant for operations.", cs: "prreview" },
+      { id: "users", x: 85, y: 310, icon: "lucide:users", t: "Clients", s: "web portals · mobile apps", d: "Three groups of users across web portals and mobile apps. Web traffic goes through the CDN; the mobile apps call the API directly." },
+      { id: "dns", x: 250, y: 125, icon: A("AmazonRoute53"), t: "Route 53", s: "DNS", d: "Route 53 resolves the web, admin and API domains for every client." },
+      { id: "cdn", x: 250, y: 310, icon: A("AmazonCloudFront"), t: "CloudFront · WAF", s: "edge + firewall", d: "AWS WAF filters traffic at the edge, then CloudFront serves the web portals over HTTPS and forwards API calls." },
+      { id: "s3", x: 415, y: 125, icon: A("AmazonSimpleStorageService"), t: "Amazon S3", s: "front-end hosting", d: "The built front ends for the web portals live in S3, served only through CloudFront." },
+      { id: "api", x: 415, y: 310, icon: A("AmazonAPIGateway"), t: "API Gateway", s: "VPC link", d: "One entry point for web and mobile API calls. It reaches the private cluster over a VPC link, so nothing in the cluster is public." },
+      { id: "auth", x: 415, y: 515, icon: L.cognito, t: "Cognito", s: "14,000+ users", d: "Sign-in for 14,000+ users. I enabled Provisioned Concurrency on the auth triggers to cut cold-start latency and built automated DR backup / restore Lambdas." },
+      { id: "fn", x: 580, y: 125, icon: L.lambda, t: "Lambda", s: "950+ functions · own VPC", d: "A 950+ function serverless estate in its own VPC, peered to the application and database VPCs. I resolved recurring production incidents and moved 189 functions from end-of-life Python 3.9 / 3.10 to 3.13." },
+      { id: "nlb", x: 580, y: 310, icon: A("ElasticLoadBalancing"), t: "Load balancer", s: "ingress controller", d: "A Network Load Balancer with the ingress controller spreads traffic across two availability zones into the cluster's private subnets." },
+      { id: "ci", x: 580, y: 515, icon: A("AWSCodePipeline"), t: "CI/CD", s: "Pipeline · Jenkins · Argo CD", d: "CodePipeline / CodeBuild, Jenkins, GitHub Actions and Argo CD ship every change to serverless and Kubernetes.", cs: "gitops" },
+      { id: "k8s", x: 745, y: 310, icon: L.eks, t: "Amazon EKS", s: "microservices · multi-AZ", d: "EKS with EC2 node groups in private subnets across two availability zones, running the platform's microservices behind a NAT gateway. I led the 1.34 → 1.35 upgrade (control plane, add-ons, rolling nodes) with zero unplanned downtime." },
+      { id: "ai", x: 745, y: 515, icon: L.bedrock, t: "Amazon Bedrock", s: "LLM automation", d: "Bedrock powers the LLM pull-request reviewer in CI/CD and an internal AI assistant for operations.", cs: "prreview" },
+      { id: "graph", x: 915, y: 125, icon: L.neptune, t: "Neptune", s: "graph database", d: "The platform's graph database in its own VPC — I diagnosed and fixed recurring production query failures." },
+      { id: "cache", x: 915, y: 310, icon: A("AmazonElastiCache"), t: "ElastiCache", s: "in-memory cache", d: "A cache in the database VPC that keeps hot reads fast and takes load off the databases." },
+      { id: "search", x: 915, y: 515, icon: A("AmazonOpenSearchService"), t: "OpenSearch", s: "search", d: "Full-text search and analytics for the services, in the database VPC." },
+      { id: "bus", x: 1100, y: 125, icon: L.eventbridge, t: "Integration", s: "SQS · EventBridge · Step Functions", d: "Managed services reached privately through VPC endpoints: SQS, EventBridge, Step Functions, DynamoDB, S3, SES / SNS and KMS, plus Polly and Rekognition for AI features." },
+      { id: "dr", x: 1100, y: 310, icon: A("AWSBackup"), t: "Backup & DR", s: "AWS Backup · IaC", d: "AWS Backup and CloudFormation re-provisioning keep everything recoverable. I also designed four DR strategies (Backup & Restore, Pilot Light, Warm Standby, Active/Active) as 16 versioned CloudFormation stacks, priced with live Cost Explorer data.", cs: "dr" },
+      { id: "obs", x: 1100, y: 515, icon: L.cloudwatch, t: "Observability", s: "CloudWatch · Grafana · ELK", d: "CloudWatch, CloudTrail, Prometheus, Grafana and the ELK stack with SLO-based monitoring — the first stop for incident response and root-cause analysis." },
     ];
     const E = [
-      ["users", "cdn"], ["cdn", "api"], ["api", "auth"], ["api", "fn"], ["api", "k8s"],
-      ["fn", "graph"], ["fn", "data"], ["k8s", "data"], ["fn", "bus", 1], ["bus", "obs", 1],
-      ["graph", "dr", 1], ["data", "dr", 1], ["fn", "obs", 1], ["k8s", "obs", 1],
-      ["ci", "fn"], ["ci", "k8s"], ["ci", "ai"], ["ai", "k8s", 1],
+      ["users", "dns", 1], ["users", "cdn"], ["cdn", "s3"], ["cdn", "api"], ["api", "auth"], ["api", "nlb"], ["nlb", "k8s"],
+      ["k8s", "graph"], ["k8s", "cache"], ["k8s", "search"], ["k8s", "bus", 1], ["k8s", "obs", 1],
+      ["fn", "k8s", 1], ["fn", "graph", 1], ["graph", "dr", 1], ["cache", "dr", 1],
+      ["ci", "k8s"], ["ci", "ai", 1],
     ];
-    const TRACE = ["users", "cdn", "api", "auth", "fn", "graph"];
+    const TRACE = ["users", "cdn", "api", "nlb", "k8s", "graph"];
     const byId = Object.fromEntries(N.map((n) => [n.id, n]));
     const svg = $(".arch__edges", root), nodesBox = $(".arch__nodes", root), info = $(".arch__info", root);
     const NS = "http://www.w3.org/2000/svg";
@@ -356,7 +360,7 @@
     });
     // zones behind the nodes
     $(".arch__zones", root).innerHTML = [
-      ["Edge", 160, 228, 340, 150], ["Compute", 505, 150, 190, 350], ["Data", 725, 180, 190, 310], ["Recovery", 975, 255, 170, 150],
+      ["Edge", 168, 18, 164, 380], ["Lambda VPC", 498, 18, 164, 186], ["Application VPC · 2 AZs", 498, 220, 330, 172], ["Database VPC", 833, 18, 164, 604], ["Managed services", 1018, 18, 164, 604],
     ].map(([t, x, y, w, h]) => `<span class="zone mono" style="left:${(x / 12).toFixed(2)}%;top:${(y / 6.4).toFixed(2)}%;width:${(w / 12).toFixed(2)}%;height:${(h / 6.4).toFixed(2)}%">${t}</span>`).join("");
     nodesBox.innerHTML = N.map((n) => `
       <button class="node" type="button" data-id="${n.id}" style="left:${(n.x / 12).toFixed(2)}%;top:${(n.y / 6.4).toFixed(2)}%" aria-label="${esc(n.t)} — ${esc(n.s)}">
@@ -391,7 +395,7 @@
     });
     info.addEventListener("click", (e) => { const b = e.target.closest(".js-arch-case"); if (b && site.openCase) site.openCase(b.dataset.case); });
 
-    // trace a request: users → CDN → API → Cognito → Lambda → Neptune
+    // trace a request: client → CDN → API → load balancer → EKS → Neptune
     const traceBtn = $(".js-trace", root);
     traceBtn.addEventListener("click", async () => {
       if (tracing) return;
@@ -399,7 +403,7 @@
       Object.values(nodeEls).forEach((el) => el.classList.remove("is-lit", "is-active"));
       edges.forEach((e) => e.el.classList.remove("is-on", "is-done"));
       const wait = (ms) => new Promise((r) => setTimeout(r, site.reduced ? 0 : ms));
-      const steps = ["Request hits the edge", "Cached at CloudFront", "Routed by API Gateway", "Token checked by Cognito", "Handled by a Lambda function", "Graph query on Neptune"];
+      const steps = ["A client makes a request", "Filtered by WAF, served by CloudFront", "Routed by API Gateway, token checked by Cognito", "Balanced across two zones", "Handled by a microservice on EKS", "Graph query on Neptune"];
       for (let i = 0; i < TRACE.length; i++) {
         const id = TRACE[i];
         if (i) {
@@ -411,7 +415,7 @@
         await wait(650);
         nodeEls[id].classList.remove("is-active");
       }
-      info.innerHTML = `<span class="arch__info-tag mono">200 OK</span><h3>Request served</h3><p>Every hop is monitored in CloudWatch and Grafana, and the data behind it is protected by the standby-region DR plan.</p>`;
+      info.innerHTML = `<span class="arch__info-tag mono">200 OK</span><h3>Request served</h3><p>Every hop is monitored in CloudWatch and Grafana, and the data behind it is protected by AWS Backup and the DR plan.</p>`;
       await wait(1400);
       tracing = false; traceBtn.disabled = false; root.classList.remove("is-tracing");
       edges.forEach((e) => e.el.classList.remove("is-done", "is-on"));
