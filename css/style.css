@@ -908,3 +908,7 @@ html.theme-anim, html.theme-anim *, html.theme-anim *::before { transition: back
 .cert__back > .mono { margin-top: 0; }
 .cert__hint { margin-top: auto !important; padding-top: 18px; }
 @media (max-width: 960px) { .cert__inner { min-height: 0; } }
+
+/* Experience: link from the platform bullet to the map */
+.job__link { color: var(--blue); font-weight: 600; white-space: nowrap; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.job__link:hover { text-decoration-thickness: 2px; }
